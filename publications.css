@@ -1,0 +1,366 @@
+/* ========================================
+   PUBLICATIONS PAGE SPECIFIC STYLES
+======================================== */
+
+.publications-section {
+    padding: calc(var(--spacing-unit) * 8) 0;
+}
+
+.publication-card {
+    margin-bottom: calc(var(--spacing-unit) * 6);
+    padding: calc(var(--spacing-unit) * 4);
+    transition: var(--transition);
+}
+
+.publication-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* ========================================
+   PUBLICATION BADGES
+======================================== */
+
+.publication-badge {
+    display: flex;
+    gap: calc(var(--spacing-unit) * 2);
+    margin-bottom: calc(var(--spacing-unit) * 3);
+    flex-wrap: wrap;
+}
+
+.badge-conference {
+    padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 2);
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.badge-type {
+    padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 2);
+    background: rgba(99, 102, 241, 0.15);
+    color: var(--primary-light);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+/* ========================================
+   PUBLICATION CONTENT
+======================================== */
+
+.publication-title {
+    font-size: 1.75rem;
+    color: var(--text-primary);
+    margin-bottom: calc(var(--spacing-unit) * 2);
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+.publication-authors {
+    margin-bottom: calc(var(--spacing-unit) * 2);
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.publication-authors .author {
+    margin-right: calc(var(--spacing-unit) * 1);
+}
+
+.publication-venue {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing-unit) * 1);
+    margin-bottom: calc(var(--spacing-unit) * 3);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.venue-icon {
+    color: var(--primary-color);
+}
+
+/* ========================================
+   ABSTRACT WITH READ MORE/LESS
+======================================== */
+
+.publication-abstract {
+    margin: calc(var(--spacing-unit) * 3) 0;
+    padding: calc(var(--spacing-unit) * 3);
+    background: rgba(99, 102, 241, 0.05);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 8px;
+}
+
+.publication-abstract h4 {
+    color: var(--primary-light);
+    margin-bottom: calc(var(--spacing-unit) * 2);
+    font-size: 1.1rem;
+}
+
+.abstract-content {
+    position: relative;
+    overflow: hidden;
+}
+
+.abstract-text {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin: 0;
+    transition: all 0.4s ease;
+}
+
+/* Collapsed state - show only 4 lines */
+.abstract-content:not(.expanded) .abstract-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Expanded state */
+.abstract-content.expanded .abstract-text {
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    display: block;
+}
+
+/* Read More Button */
+.read-more-btn {
+    margin-top: calc(var(--spacing-unit) * 2);
+    padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 3);
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--primary-light);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--spacing-unit) * 1);
+}
+
+.read-more-btn:hover {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.read-more-btn .btn-icon {
+    transition: transform 0.3s ease;
+}
+
+/* Rotate icon when expanded */
+.abstract-content.expanded + .read-more-btn .btn-icon {
+    transform: rotate(180deg);
+}
+
+/* ========================================
+   PUBLICATION METRICS
+======================================== */
+
+.publication-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: calc(var(--spacing-unit) * 2);
+    margin: calc(var(--spacing-unit) * 3) 0;
+    padding: calc(var(--spacing-unit) * 3);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius);
+}
+
+.metric-item {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing-unit) * 1.5);
+    padding: calc(var(--spacing-unit) * 1.5);
+}
+
+.metric-icon {
+    font-size: 1.5rem;
+}
+
+.metric-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.metric-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.metric-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* ========================================
+   TAGS
+======================================== */
+
+.publication-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--spacing-unit) * 1.5);
+    margin: calc(var(--spacing-unit) * 3) 0;
+}
+
+.publication-tags .tag {
+    padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 2);
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--text-secondary);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    transition: var(--transition-fast);
+}
+
+.publication-tags .tag:hover {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: var(--primary-color);
+    color: var(--primary-light);
+}
+
+/* ========================================
+   PUBLICATION ACTIONS
+======================================== */
+
+.publication-actions {
+    display: flex;
+    gap: calc(var(--spacing-unit) * 2);
+    flex-wrap: wrap;
+    margin-top: calc(var(--spacing-unit) * 3);
+}
+
+.publication-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--spacing-unit) * 1);
+}
+
+/* ========================================
+   RESEARCH STATS
+======================================== */
+
+.research-stats {
+    padding: calc(var(--spacing-unit) * 5);
+    text-align: center;
+}
+
+.research-stats h3 {
+    font-size: 2rem;
+    margin-bottom: calc(var(--spacing-unit) * 4);
+    background: linear-gradient(135deg, var(--primary-light), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: calc(var(--spacing-unit) * 4);
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--spacing-unit) * 1);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+    .publication-card {
+        padding: calc(var(--spacing-unit) * 3);
+    }
+    
+    .publication-title {
+        font-size: 1.3rem;
+    }
+    
+    .publication-metrics {
+        grid-template-columns: 1fr;
+    }
+    
+    .publication-actions {
+        flex-direction: column;
+    }
+    
+    .publication-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: calc(var(--spacing-unit) * 3);
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+    }
+
+    /* Adjust read more button for mobile */
+    .read-more-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .publication-badge {
+        flex-direction: column;
+        gap: calc(var(--spacing-unit) * 1);
+    }
+    
+    .badge-conference,
+    .badge-type {
+        text-align: center;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .publication-abstract {
+        padding: calc(var(--spacing-unit) * 2);
+    }
+
+    /* Show only 3 lines on very small screens */
+    .abstract-content:not(.expanded) .abstract-text {
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+}
